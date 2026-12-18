@@ -11,6 +11,7 @@ import StatsSection from '../../_components/StatsSection'
 import { Locales } from '@/messages/types'
 import { getPayload as getCachedPayload } from '@/lib/payload'
 import Breadcrumbs from '../../_components/Shared/Breadcrumbs'
+import { getCachedCollection } from '@/lib/getCachedCollection'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,7 +42,7 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
 
   const payload = await getCachedPayload()
 
-  const serviceData = await payload.find({
+  const serviceData = await getCachedCollection({
     collection: 'services',
     where: {
       slug: {
@@ -50,7 +51,6 @@ export default async function SingleServicePage({ params }: ServicePageProps) {
     },
     depth: 0,
     locale: locale as Locales,
-    fallbackLocale: 'en',
   })
 
   const rawService = serviceData.docs[0]
