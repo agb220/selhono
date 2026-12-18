@@ -24,7 +24,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <LayoutWrapper>{children}</LayoutWrapper>
+      <LayoutWrapper locale={locale}>{children}</LayoutWrapper>
     </NextIntlClientProvider>
   )
 }

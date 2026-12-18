@@ -1,12 +1,12 @@
 import { PropsWithChildren } from 'react'
 import Header from './Header'
 import Footer from './Footer'
-import { getLocale } from 'next-intl/server'
 
-interface LayoutWrapperProps extends PropsWithChildren {}
+interface LayoutWrapperProps extends PropsWithChildren {
+  locale: string
+}
 
-const LayoutWrapper = async ({ children }: LayoutWrapperProps) => {
-  const locale = await getLocale()
+const LayoutWrapper = async ({ children, locale }: LayoutWrapperProps) => {
   return (
     <>
       <Header locale={locale} />
