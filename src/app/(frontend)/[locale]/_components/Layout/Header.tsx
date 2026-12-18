@@ -1,20 +1,21 @@
-import Link from 'next/link'
 import Image from 'next/image'
 import { Key } from 'react'
-import { getLocale } from 'next-intl/server'
 import NavLink from '../ui/MenuComp/NavLink'
 import LanguageSwitcher from '../ui/MenuComp/LanguageSwitcher'
 import MobileMenu from '../ui/MenuComp/MobileMenu'
 import { getImageUrl } from '@/lib/getImageUrl'
 import { getCachedGlobal } from '@/lib/getCachedGlobal'
+import Link from 'next/dist/client/link'
 import { Locales } from '@/messages/types'
 
-export default async function Header() {
-  const locale = await getLocale()
+interface HeaderProps {
+  locale: string
+}
 
+export default async function Header(props: HeaderProps) {
   const [logoSettings, mainMenu] = await Promise.all([
-    getCachedGlobal('logo-settings', locale),
-    getCachedGlobal('main-menu', locale),
+    getCachedGlobal('logo-settings', props.locale),
+    getCachedGlobal('main-menu', props.locale),
   ])
 
   const dynamicItems =
@@ -28,7 +29,7 @@ export default async function Header() {
 
   const homePage = {
     id: 'static-home',
-    title: locale === Locales.DE ? 'Startseite' : 'Home',
+    title: props.locale === Locales.DE ? 'Startseite' : 'Home',
     slug: '',
   }
 
@@ -46,7 +47,7 @@ export default async function Header() {
     <header className="w-full fixed top-0 z-40 bg-white">
       <div className="container max-h-12 gap-2 py-4 md:py-10 flex items-center justify-between">
         <Link
-          href={`/${locale}`}
+          href="/"
           className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-dark-200"
         >
           {imageUrl ? (
@@ -67,7 +68,7 @@ export default async function Header() {
         <div className="hidden xl:flex items-center gap-8">
           <nav className="flex items-center gap-6">
             {visiblePages.map((page: { slug: any; id: Key | null | undefined; title: string }) => {
-              const pageHref = `/${locale}${page.slug ? `/${page.slug}` : ''}`
+              const pageHref = `/${page.slug ? `/${page.slug}` : ''}`
 
               return <NavLink key={page.id} href={pageHref} title={page.title} />
             })}
@@ -75,7 +76,7 @@ export default async function Header() {
           <LanguageSwitcher />
         </div>
         <div className={hasMorePages ? 'block' : 'block xl:hidden'}>
-          <MobileMenu allPages={allHeaderPages} locale={locale} />
+          <MobileMenu allPages={allHeaderPages} locale={props.locale} />
         </div>
       </div>
     </header>

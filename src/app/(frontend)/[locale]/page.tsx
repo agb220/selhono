@@ -17,6 +17,7 @@ import BlogsSection from './_components/BlogsSection'
 import PricingSection from './_components/PricingSection'
 import ContactUsSection from './_components/ContactUsSection'
 import { Locales } from '../../../messages/types'
+import { getCachedCollection } from '@/lib/getCachedCollection'
 
 export const revalidate = 3600
 
@@ -66,11 +67,10 @@ export default async function HomePageComponent({
         (p): p is Project => typeof p === 'object' && p !== null,
       )
     } else {
-      const response = await payload.find({
+      const response = await getCachedCollection({
         collection: 'projects',
         limit: projectSectionConfig.limit || 4,
         locale: locale as Locales,
-        fallbackLocale: Locales.EN,
         sort: '-createdAt',
         depth: 1,
       })
@@ -86,11 +86,10 @@ export default async function HomePageComponent({
         (p): p is Post => typeof p === 'object' && p !== null,
       )
     } else {
-      const response = await payload.find({
+      const response = await getCachedCollection({
         collection: 'posts',
         limit: blogSectionConfig.limit || 3,
         locale: locale as Locales,
-        fallbackLocale: Locales.EN,
         sort: '-publishedDate',
         depth: 2,
       })

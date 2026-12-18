@@ -9,8 +9,9 @@ import ContactFormInlineSection from '../../_components/ContactFormInlineSection
 import { Locales } from '@/messages/types'
 import { getTranslations } from 'next-intl/server'
 import Breadcrumbs from '../../_components/Shared/Breadcrumbs'
+import { getCachedCollection } from '@/lib/getCachedCollection'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 interface BlogSinglePageProps {
   params: Promise<{
@@ -39,7 +40,7 @@ export default async function SingleBlogPage({ params }: BlogSinglePageProps) {
 
   const payload = await getCachedPayload()
 
-  const postData = await payload.find({
+  const postData = await getCachedCollection({
     collection: 'posts',
     where: {
       slug: {
@@ -47,7 +48,6 @@ export default async function SingleBlogPage({ params }: BlogSinglePageProps) {
       },
     },
     locale: locale as Locales,
-    fallbackLocale: Locales.EN,
     depth: 0,
   })
 

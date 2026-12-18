@@ -8,8 +8,9 @@ import ProjectDetailsSection from '../../_components/ProjectDetailsSection'
 import ContactFormInlineSection from '../../_components/ContactFormInlineSection'
 import Breadcrumbs from '../../_components/Shared/Breadcrumbs'
 import { Locales } from '@/messages/types'
+import { getCachedCollection } from '@/lib/getCachedCollection'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 interface ServicePageProps {
   params: Promise<{
@@ -38,7 +39,7 @@ export default async function SingleProjectPage({ params }: ServicePageProps) {
 
   const payload = await getCachedPayload()
 
-  const projectData = await payload.find({
+  const projectData = await getCachedCollection({
     collection: 'projects',
     where: {
       slug: {
@@ -46,7 +47,6 @@ export default async function SingleProjectPage({ params }: ServicePageProps) {
       },
     },
     locale: locale as Locales,
-    fallbackLocale: Locales.EN,
     depth: 0,
   })
 

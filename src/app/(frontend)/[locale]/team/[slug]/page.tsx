@@ -9,8 +9,9 @@ import { Locales } from '@/messages/types'
 import TeamDetailSection from '../../_components/TeamDetailSection'
 import TeamSection from '../../_components/TeamSection'
 import Breadcrumbs from '../../_components/Shared/Breadcrumbs'
+import { getCachedCollection } from '@/lib/getCachedCollection'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 interface TeamPageProps {
   params: Promise<{
@@ -39,7 +40,7 @@ export default async function SingleTeamPage({ params }: TeamPageProps) {
 
   const payload = await getCachedPayload()
 
-  const teamData = await payload.find({
+  const teamData = await getCachedCollection({
     collection: 'team',
     where: {
       slug: {
@@ -47,7 +48,6 @@ export default async function SingleTeamPage({ params }: TeamPageProps) {
       },
     },
     locale: locale as Locales,
-    fallbackLocale: Locales.EN,
     depth: 0,
   })
 

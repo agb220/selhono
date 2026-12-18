@@ -1,28 +1,31 @@
+import { Key } from 'react'
 import Image from 'next/image'
 import Link from 'next/dist/client/link'
-import { getLocale } from 'next-intl/server'
 import NavLink from '../ui/MenuComp/NavLink'
 import SocialMediaComp from '../Shared/SocialMediaComp'
+import ScrollToTopButton from '../Shared/ScrollToTopButton'
 import { getPayload } from '@/lib/payload'
 import { getImageUrl } from '@/lib/getImageUrl'
 import { getCachedGlobal } from '@/lib/getCachedGlobal'
 import { Locales } from '@/messages/types'
 import FooterAccordion from '../ui/MenuComp/FooterAccordion'
-import { Key } from 'react'
 import { Category } from '@/payload-types'
-import ScrollToTopButton from '../Shared/ScrollToTopButton'
 
-const Footer = async () => {
+interface FooterProps {
+  locale: string
+}
+
+const Footer = async (props: FooterProps) => {
   const payload = await getPayload()
-  const locale = await getLocale()
+
   const [logoSettings, footerSettings, mainMenu, socialLinks, categoriesData] = await Promise.all([
-    getCachedGlobal('logo-settings', locale),
-    getCachedGlobal('footer-settings', locale),
-    getCachedGlobal('main-menu', locale),
-    getCachedGlobal('social-links', locale),
+    getCachedGlobal('logo-settings', props.locale),
+    getCachedGlobal('footer-settings', props.locale),
+    getCachedGlobal('main-menu', props.locale),
+    getCachedGlobal('social-links', props.locale),
     payload.find({
       collection: 'categories',
-      locale: locale as Locales,
+      locale: props.locale as Locales,
       fallbackLocale: Locales.EN,
       limit: 5,
     }),
@@ -69,7 +72,7 @@ const Footer = async () => {
             <FooterAccordion title={footerSettings.columnTitles?.pagesTitle || 'Pages'}>
               <ul className="flex flex-col gap-3">
                 <li>
-                  <NavLink href="/" title={locale === Locales.DE ? 'Startseite' : 'Home'} />
+                  <NavLink href="/" title={props.locale === Locales.DE ? 'Startseite' : 'Home'} />
                 </li>
                 {pagesLinks.map(
                   (item: { id: Key | null | undefined; slug: any; title: string }) => (
